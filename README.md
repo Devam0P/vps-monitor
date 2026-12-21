@@ -17,7 +17,7 @@ Monitors CPU (per-core), memory, swap, disk, network I/O, disk read/write, load 
 
 ## 📸 Dashboard
 
-![VPS Monitor Dashboard](docs/dashboard.png)
+![VPS Monitor Live Dashboard](docs/dashboard.gif)
 
 *Live dashboard showing CPU usage, Memory, Storage, Network I/O, Disk Read/Write, System Uptime, and real-time performance history chart with interactive hover tooltips.*
 
