@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Monitor — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <!-- Top Nav -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">VPS<span class="highlight">MONITOR</span></h1>
+                    <span class="server-tag">change this in /web/index.html line 23</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <a href="/apidocs" class="api-link" target="_blank">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    API Docs
+                </a>
+                <div class="status-pill" id="status-pill">
+                    <span class="status-dot"></span>
+                    <span id="status-text">CONNECTING</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <main class="main-content">
+            <div class="grid">
+                <!-- CPU Card -->
+                <div class="card card-glow-blue">
+                    <div class="card-header">
+                        <span class="card-title">CPU USAGE</span>
+                        <div class="card-icon blue">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-group">
+                        <div class="card-value" id="cpu-val">0.0<span class="unit">%</span></div>
+                        <div class="progress-bar"><div class="progress-fill blue" id="cpu-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="card-sub" id="cpu-sub">Load: 0.00 · 0.00 · 0.00</div>
+                    <div class="cores-container" id="cores-box"></div>
+                </div>
+
+                <!-- Memory Card -->
+                <div class="card card-glow-purple">
+                    <div class="card-header">
+                        <span class="card-title">MEMORY</span>
+                        <div class="card-icon purple">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19v-3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/><path d="M6 5v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5"/><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-group">
+                        <div class="card-value" id="mem-val">0.0 <span class="unit">GB</span></div>
+                        <div class="progress-bar"><div class="progress-fill purple" id="mem-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="card-sub" id="mem-sub">0 GB / 0 GB Used</div>
+                </div>
+
+                <!-- Disk Card -->
+                <div class="card card-glow-emerald">
+                    <div class="card-header">
+                        <span class="card-title">STORAGE</span>
+                        <div class="card-icon emerald">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-group">
+                        <div class="card-value" id="disk-val">0.0 <span class="unit">GB</span></div>
+                        <div class="progress-bar"><div class="progress-fill emerald" id="disk-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="card-sub" id="disk-sub">0 GB Free of 0 GB</div>
+                </div>
+
+                <!-- Network Card -->
+                <div class="card card-glow-amber">
+                    <div class="card-header">
+                        <span class="card-title">NETWORK I/O</span>
+                        <div class="card-icon amber">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                    </div>
+                    <div class="net-stats">
+                        <div class="net-item">
+                            <span class="net-label">↓ DOWN</span>
+                            <span class="net-val" id="net-rx">0 B/s</span>
+                        </div>
+                        <div class="net-item">
+                            <span class="net-label">↑ UP</span>
+                            <span class="net-val" id="net-tx">0 B/s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disk IO Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">DISK READ/WRITE</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </div>
+                    </div>
+                    <div class="net-stats">
+                        <div class="net-item">
+                            <span class="net-label">READ</span>
+                            <span class="net-val" id="io-rd">0 B/s</span>
+                        </div>
+                        <div class="net-item">
+                            <span class="net-label">WRITE</span>
+                            <span class="net-val" id="io-wr">0 B/s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Meta Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">SYSTEM INFO</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span>UPTIME</span>
+                            <strong id="sys-uptime">-</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>PROCESSES</span>
+                            <strong id="sys-procs">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Interactive Chart Card -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Real-Time Performance History</h2>
+                        <p class="chart-subtitle">Live 2-second metric sampling over time</p>
+                    </div>
+                    <div class="range-selector" id="range-selector">
+                        <button class="range-btn active" data-h="1">1H</button>
+                        <button class="range-btn" data-h="6">6H</button>
+                        <button class="range-btn" data-h="24">24H</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="main-chart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item"><span class="legend-dot blue"></span> CPU (%)</div>
+                    <div class="legend-item"><span class="legend-dot purple"></span> Memory (%)</div>
+                    <div class="legend-item"><span class="legend-dot amber"></span> Network Down (KB/s)</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

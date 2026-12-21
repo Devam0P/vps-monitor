@@ -1,0 +1,10 @@
+# runtime data
+data/
+
+# python
+__pycache__/
+*.pyc
+
+# temp files
+*.tmp
+.current.tmp
