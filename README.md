@@ -25,7 +25,7 @@ Shows cards for: **CPU Usage** · **Memory** · **Storage** · **Network I/O** �
 
 ```bash
 # clone
-git clone https://github.com/devam69/vps-monitor.git
+git clone https://github.com/Devam0P/vps-monitor.git
 cd vps-monitor
 
 # run (Python 3.8+)
