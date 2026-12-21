@@ -17,7 +17,14 @@ Monitors CPU (per-core), memory, swap, disk, network I/O, disk read/write, load 
 
 ## 📸 Dashboard
 
-Shows cards for: **CPU Usage** · **Memory** · **Storage** · **Network I/O** · **Disk Read/Write** · **System Info** (uptime & processes), plus a real-time performance history chart (CPU %, Memory %, Network Down KB/s).
+![VPS Monitor Dashboard](docs/dashboard.png)
+
+*Live dashboard showing CPU usage, Memory, Storage, Network I/O, Disk Read/Write, System Uptime, and real-time performance history chart with interactive hover tooltips.*
+
+### Interactive Hover & API Docs
+| Real-time Chart Tooltip | Browsable API Documentation |
+|:-------------------------:|:-----------------------------:|
+| ![Chart Hover](docs/chart-hover.png) | ![API Docs](docs/apidocs.png) |
 
 ## 🚀 Installation
 
